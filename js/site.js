@@ -92,6 +92,9 @@
       var pf = form.querySelector('[name="product"]');
       if (pf) pf.value = product || '';
       resetForm();
+      // partner buttons pre-select the cooperation model
+      var mf = form.querySelector('[name="model"]');
+      if (mf && (product === 'Wholesale' || product === 'Dropshipping')) mf.value = product;
       setTimeout(function () { var f = form.querySelector('[name="name"]'); if (f) f.focus(); }, 320);
     });
 

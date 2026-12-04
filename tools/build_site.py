@@ -167,11 +167,12 @@ HOW_TO_CHOOSE = [
                     "module."),
 ]
 HOW_TO_ORDER = [
-    ("Choose range, size & options", "Pick the range, width and length, then the arch step "
-                                     "(1 m or 0,67 m) and polycarbonate (4 or 6 mm)."),
-    ("Confirm & ship", "We confirm availability and kit contents. Your greenhouse ships "
-                       "complete with fastenings and instructions."),
-    ("Assemble & grow", "Follow the step-by-step guide. Most builds go up in a weekend."),
+    ("Send a request", "Tell us your country, your business and how you would like to work: "
+                       "wholesale or dropshipping."),
+    ("Get prices & terms", "We reply with the partner price list, availability and delivery "
+                           "terms, usually within one working day."),
+    ("Start selling", "Place a wholesale order from 30 greenhouses, or connect to our API for "
+                      "dropshipping. Orders leave the factory within a week."),
 ]
 
 NAV = [("catalog.html", "Catalogue overview")] + \
@@ -467,19 +468,20 @@ def index_block():
 					</li>
 ''' for i, (n, t) in enumerate(HOW_TO_ORDER, 1))
     return f'''			<div class="home-catalog"> <!-- КАТАЛОГ 2027 -->
-				<h2 class="advantages__title">What we are producing:</h2>
+				<h2 class="advantages__title">What we produce:</h2>
 				<p class="home-catalog__text">Greenhouse catalogue 2027 — three ranges, 15 models from 1,8 to 4 m wide, roof windows and accessories. Every greenhouse ships as a complete kit with fastenings and instructions.</p>
 				<ul class="range-cards range-cards--home">
 {ranges}				</ul>
 				<p class="home-catalog__links"><a href="catalog.html">All models and comparison table</a> · <a href="catalog-addons.html">Roof windows &amp; add‑ons</a></p>
 			</div>
 			<div class="home-order"> <!-- КАК ЗАКАЗАТЬ -->
-				<h2 class="advantages__title">From first message to first harvest:</h2>
+				<h2 class="advantages__title">From first message to regular supply:</h2>
 				<ul class="order-steps">
 {steps}				</ul>
 				<div class="link-btn__box">
-					<a href="#" data-popup-target="contacts" class="link__btn">Get price</a>
+					<a href="#" data-popup-target="contacts" data-product="Partnership" class="link__btn">Become a partner</a>
 				</div>
+				<p class="home-retail">Looking for one greenhouse for your own garden? <a href="catalog.html">Browse the catalogue</a> and <a href="#" data-popup-target="contacts">send us a request</a>.</p>
 			</div>
 '''
 
@@ -503,13 +505,13 @@ def update_index():
 
 MENU = '''<ul class="menu header__menu">
 						<li class="menu__item"><a href="catalog.html" class="menu__link">CATALOGUE</a></li>
-						<li class="menu__item"><a href="#" data-popup-target="contacts" class="menu__link">GET PRICE</a></li>
+						<li class="menu__item"><a href="index.html#partners" class="menu__link">WHOLESALE</a></li>
 						<li class="menu__item"><a href="media.html" class="menu__link">MEDIA</a></li>
 						<li class="menu__item"><a href="contacts.html" class="menu__link">CONTACTS</a></li>
 						<li class="menu__item"><a href="https://www.facebook.com/profile.php?id=144515878738514" target="_blank" class="menu__link">FACEBOOK</a></li>
 						<li class="menu__item mail"><a href="mailto:sales@growupgh.com" class="menu__link mail">sales@growupgh.com</a></li>
 						<li class="menu__item phone"><a href="tel:+48572094244" class="menu__link phone">+48 572 094 244</a></li>
-						<li class="menu__item"><a href="#" class="menu__link dealer" data-popup-target="contacts">REQUEST PRICE</a></li>
+						<li class="menu__item"><a href="#" class="menu__link dealer" data-popup-target="contacts">GET PRICES</a></li>
 					</ul>'''
 
 REDIRECTS = {
@@ -521,12 +523,16 @@ REDIRECTS = {
 }
 
 
+FORM = re.search(r'<form id="lead-form".*?</form>', FOOT, flags=re.S).group(0)
+
+
 def normalize_headers():
     for p in ROOT.glob("*.html"):
         if p.name in REDIRECTS:
             continue
         s = p.read_text(encoding="utf-8")
         s2 = re.sub(r'<ul class="menu header__menu">.*?</ul>', MENU, s, count=1, flags=re.S)
+        s2 = re.sub(r'<form id="lead-form".*?</form>', lambda _: FORM, s2, count=1, flags=re.S)
         s2 = s2.replace('<a href="catalog-greenhouses.html" class="link__btn">Watch catalogue</a>',
                         '<a href="catalog.html" class="link__btn">Watch catalogue</a>')
         if s2 != s:

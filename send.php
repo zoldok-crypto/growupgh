@@ -38,6 +38,9 @@ $f = static fn(string $k, int $max): string =>
 $name    = $f('name', 100);
 $phone   = $f('phone', 40);
 $email   = $f('email', 120);
+$company = $f('company', 120);
+$country = $f('country', 80);
+$model   = $f('model', 40);        // модель сотрудничества (опт / дропшиппинг / …)
 $message = $f('message', 2000);
 $product = $f('product', 120);     // что интересует (из карточки, если нажали там)
 $page    = $f('page', 200);
@@ -76,14 +79,28 @@ foreach ([$name, $phone, $email] as $v) {        // против инъекци�
     }
 }
 
+$models = ['Wholesale', 'Dropshipping', 'Wholesale + dropshipping', 'Not sure yet', 'Single greenhouse'];
+if (!in_array($model, $models, true)) {
+    $model = '';
+}
+foreach ([$company, $country] as $v) {
+    if (preg_match('/[\r\n]/', $v)) {
+        respond(false, 'Invalid input.', 422);
+    }
+}
+
 // Письмо
-$subject = '[growupgh.com] Price request from ' . $name;
+$subject = '[growupgh.com] ' . ($model !== '' ? $model . ': ' : '') . 'price request from ' . $name
+    . ($company !== '' ? ' (' . $company . ')' : '');
 $lines = [
     'New price request from growupgh.com',
     '',
     'Name:     ' . $name,
     'Phone:    ' . ($phone !== '' ? $phone : '—'),
     'E-mail:   ' . ($email !== '' ? $email : '—'),
+    'Company:  ' . ($company !== '' ? $company : '—'),
+    'Country:  ' . ($country !== '' ? $country : '—'),
+    'Model:    ' . ($model !== '' ? $model : '—'),
     'Interest: ' . ($product !== '' ? $product : '—'),
     '',
     'Message:',

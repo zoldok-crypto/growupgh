@@ -20,13 +20,13 @@
 					</a>
 					<ul class="menu header__menu">
 						<li class="menu__item"><a href="catalog.html" class="menu__link">CATALOGUE</a></li>
-						<li class="menu__item"><a href="#" data-popup-target="contacts" class="menu__link">GET PRICE</a></li>
+						<li class="menu__item"><a href="index.html#partners" class="menu__link">WHOLESALE</a></li>
 						<li class="menu__item"><a href="media.html" class="menu__link">MEDIA</a></li>
 						<li class="menu__item"><a href="contacts.html" class="menu__link">CONTACTS</a></li>
 						<li class="menu__item"><a href="https://www.facebook.com/profile.php?id=144515878738514" target="_blank" class="menu__link">FACEBOOK</a></li>
 						<li class="menu__item mail"><a href="mailto:sales@growupgh.com" class="menu__link mail">sales@growupgh.com</a></li>
 						<li class="menu__item phone"><a href="tel:+48572094244" class="menu__link phone">+48 572 094 244</a></li>
-						<li class="menu__item"><a href="#" class="menu__link dealer" data-popup-target="contacts">REQUEST PRICE</a></li>
+						<li class="menu__item"><a href="#" class="menu__link dealer" data-popup-target="contacts">GET PRICES</a></li>
 					</ul>
 					<div class="header__burger">
 						<span></span>
@@ -82,11 +82,21 @@
 		</div>
 		<div class="modal-body">
 			<form id="lead-form" class="lead-form" action="send.php" method="post" novalidate>
-				<p class="lead-form__intro">Leave your contact and we will come back with prices and lead times, usually within one working day.</p>
+				<p class="lead-form__intro">Leave your contact and we will come back with partner prices and delivery terms, usually within one working day.</p>
 				<input type="text" name="name" placeholder="Your name *" required autocomplete="name" maxlength="100">
 				<input type="tel" name="phone" placeholder="Phone (with country code)" autocomplete="tel" maxlength="40">
 				<input type="email" name="email" placeholder="E-mail" autocomplete="email" maxlength="120">
-				<textarea name="message" rows="3" placeholder="What are you interested in? Range, size, quantity, delivery country…" maxlength="2000"></textarea>
+				<input type="text" name="company" placeholder="Company" autocomplete="organization" maxlength="120">
+				<input type="text" name="country" placeholder="Country" autocomplete="country-name" maxlength="80">
+				<select name="model" aria-label="How would you like to work with us?">
+					<option value="">How would you like to work with us?</option>
+					<option value="Wholesale">Wholesale — from 30 greenhouses</option>
+					<option value="Dropshipping">Dropshipping</option>
+					<option value="Wholesale + dropshipping">Both</option>
+					<option value="Not sure yet">Not sure yet</option>
+					<option value="Single greenhouse">One greenhouse for myself</option>
+				</select>
+				<textarea name="message" rows="3" placeholder="What are you interested in? Ranges, sizes, quantities, your sales channels…" maxlength="2000"></textarea>
 				<input type="hidden" name="product" value="">
 				<input type="hidden" name="page" value="">
 				<input type="hidden" name="ts" value="">
