@@ -966,10 +966,19 @@
   border: 1px solid #6fcf97;
 }
 
-.link__btn.link__btn--ghost {
+/* green by default, white on hover: first screen + "Become a partner" */
+.main-block--b2b .link__btn,
+.home-order .link__btn {
+  border: 1px solid #6fcf97;
+  transition: background 0.2s, color 0.2s;
+}
+
+.main-block--b2b .link__btn:hover,
+.main-block--b2b .link__btn:focus-visible,
+.home-order .link__btn:hover,
+.home-order .link__btn:focus-visible {
   background: #fff;
   color: #204b59;
-  border: 1px solid #204b59;
 }
 
 /* ---------- home: facts strip ---------- */
